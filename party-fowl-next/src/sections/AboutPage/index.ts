@@ -1,0 +1,10 @@
+export { default as AboutHeroIntro } from "./AboutHeroIntro";
+export { default as PartyFowlStory } from "./PartyFowlStory";
+export { default as Differentiators } from "./Differentiators";
+export { default as HotChickenExplainer } from "./HotChickenExplainer";
+export { default as ZeroChillVibe } from "./ZeroChillVibe";
+export { default as MeetCoop } from "./MeetCoop";
+export { default as WhereWereHeaded } from "./WhereWereHeaded";
+export { default as AboutGallery } from "./AboutGallery";
+export { default as AboutCTAStrip } from "./AboutCTAStrip";
+export { default as AboutPage } from "./AboutPage";

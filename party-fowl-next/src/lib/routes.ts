@@ -1,0 +1,16 @@
+export const routes = {
+  home: "/",
+  menu: "/menu",
+  locations: "/locations",
+  catering: "/catering",
+  eventsDeals: "/events-deals",
+  rewards: "/rewards",
+  news: "/news",
+  about: "/about",
+  privacy: "/privacy",
+  terms: "/terms",
+  accessibility: "/accessibility",
+  orderNow: "/order-now",
+  locationDetail: (slug: string) => `/locations/${slug}`,
+  newsDetail: (slug: string) => `/news/${slug}`,
+};

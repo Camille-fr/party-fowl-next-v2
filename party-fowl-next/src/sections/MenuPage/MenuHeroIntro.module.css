@@ -1,0 +1,167 @@
+.hero {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: clamp(32px, 4vw, 52px);
+  padding: clamp(36px, 5vw, 64px);
+  background:
+    linear-gradient(160deg, rgba(3, 7, 18, 0.92), rgba(3, 7, 18, 0.78)),
+    url("/assets/home/backgg.png");
+  background-repeat: no-repeat;
+  background-size: cover;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  box-shadow:
+    0 28px 80px rgba(0, 0, 0, 0.65),
+    inset 0 0 40px rgba(255, 255, 255, 0.06);
+}
+
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: var(--slide1-noise-texture);
+  opacity: 0.28;
+  mix-blend-mode: screen;
+  z-index: 0;
+}
+
+.hero::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle at 25% 20%, rgba(255, 120, 126, 0.2), transparent 45%),
+    radial-gradient(circle at 70% 30%, rgba(125, 195, 184, 0.25), transparent 40%);
+  opacity: 0.45;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.heroContent {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+  max-width: 540px;
+}
+
+.kicker {
+  margin: 0;
+  letter-spacing: 0.45em;
+  text-transform: uppercase;
+  font-size: 0.85rem;
+  color: rgba(255, 255, 255, 0.7);
+  font-family: var(--font-micro, "Newslab");
+}
+
+.title {
+  max-width: 94vw;
+}
+
+.subline {
+  margin: 0;
+  font-size: clamp(1.2rem, 2vw, 1.6rem);
+  line-height: 1.4;
+  color: rgba(255, 255, 255, 0.85);
+  letter-spacing: 0.05em;
+}
+
+.description {
+  margin: 0;
+  font-size: 1rem;
+  line-height: 1.7;
+  color: rgba(255, 255, 255, 0.65);
+}
+
+.ctaRow {
+  margin-top: 1rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.ctaButton {
+  letter-spacing: 0.3em;
+  padding-inline: clamp(16px, 3vw, 28px);
+  text-transform: uppercase;
+  font-size: 0.75rem;
+}
+
+.mediaColumn {
+  position: relative;
+  z-index: 2;
+  min-height: 320px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.mediaGlow {
+  position: absolute;
+  inset: auto clamp(8px, 2vw, 24px) clamp(8px, 2vw, 24px);
+  height: 100%;
+  width: min(80%, 360px);
+  margin: 0 auto;
+  background:
+    radial-gradient(circle at 50% 40%, rgba(255, 182, 178, 0.45), transparent 60%),
+    radial-gradient(circle at 60% 70%, rgba(125, 195, 184, 0.35), transparent 55%);
+  filter: blur(20px);
+  mix-blend-mode: screen;
+  pointer-events: none;
+}
+
+.mediaStack {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: clamp(0.6rem, 1.5vw, 1rem);
+  width: 100%;
+}
+
+.mediaFrame {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  aspect-ratio: 3 / 4;
+  background: rgba(3, 6, 18, 0.85);
+  box-shadow:
+    inset 0 0 30px rgba(255, 255, 255, 0.04),
+    0 18px 40px rgba(0, 0, 0, 0.65);
+}
+
+.mediaFrame::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(45deg, rgba(255, 255, 255, 0.08), transparent 70%);
+  pointer-events: none;
+}
+
+.mediaInner {
+  position: absolute;
+  inset: 0;
+}
+
+.mediaImage {
+  transition: transform 0.6s ease;
+}
+
+.mediaFrame:hover .mediaImage,
+.mediaFrame:focus-within .mediaImage {
+  transform: scale(1.08);
+}
+
+@media (max-width: 640px) {
+  .hero {
+    padding: clamp(30px, 6vw, 44px);
+  }
+
+  .mediaStack {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}

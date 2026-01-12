@@ -1,0 +1,130 @@
+.bar {
+  position: sticky;
+  top: calc(var(--pf-header-height, 70px) + 1rem);
+  z-index: 40;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  padding: 0 1rem;
+  margin-top: 1.5rem;
+  margin-bottom: 1rem;
+}
+
+.pillRow {
+  width: min(1100px, 100%);
+  display: inline-flex;
+  gap: 0.9rem;
+  padding: 0.65rem 1.25rem;
+  border-radius: 999px;
+  background: rgba(4, 8, 24, 0.9);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  box-shadow:
+    0 18px 40px rgba(0, 0, 0, 0.65),
+    inset 0 0 30px rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(20px);
+  overflow-x: auto;
+  scroll-snap-type: x proximity;
+  align-items: center;
+}
+
+.pillRow::-webkit-scrollbar {
+  display: none;
+}
+
+.pillRow {
+  scrollbar-width: none;
+}
+
+.pill {
+  --pill-accent: #9be3ff;
+  scroll-snap-align: center;
+  border: 1px solid transparent;
+  background: rgba(255, 255, 255, 0.02);
+  padding: 0.7rem 1.5rem;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  letter-spacing: 0.38em;
+  text-transform: uppercase;
+  font-family: var(--font-micro, "Newslab"), "Geist", sans-serif;
+  color: rgba(255, 255, 255, 0.7);
+  transition:
+    color 0.3s ease,
+    border-color 0.3s ease,
+    box-shadow 0.3s ease,
+    transform 0.3s ease,
+    background 0.3s ease;
+  position: relative;
+  cursor: pointer;
+  min-width: 92px;
+}
+
+.pill::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: radial-gradient(
+    circle at 30% 20%,
+    var(--pill-glow, rgba(255, 255, 255, 0.25)),
+    transparent 65%
+  );
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.35s ease;
+}
+
+.pill:hover {
+  color: #ffffff;
+  transform: translateY(-1px);
+}
+
+.pill:hover::after {
+  opacity: 0.9;
+}
+
+.pill:focus-visible {
+  outline: none;
+  border-color: var(--pill-accent);
+  box-shadow:
+    0 0 0 3px rgba(3, 10, 24, 0.9),
+    0 0 12px rgba(154, 227, 255, 0.6),
+    0 0 28px var(--pill-accent);
+  color: #ffffff;
+}
+
+.active {
+  color: #ffffff;
+  border-color: var(--pill-accent);
+  background: linear-gradient(
+    120deg,
+    rgba(255, 255, 255, 0.08),
+    rgba(255, 255, 255, 0.02)
+  );
+  box-shadow:
+    0 20px 45px rgba(0, 0, 0, 0.6),
+    0 0 25px var(--pill-accent);
+}
+
+.active::after {
+  opacity: 1;
+}
+
+@media (min-width: 1024px) {
+  .pillRow {
+    padding: 0.85rem 1.45rem;
+    gap: 1.1rem;
+  }
+
+  .pill {
+    padding: 0.75rem 1.75rem;
+    font-size: 0.8rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pill,
+  .pill::after,
+  .active {
+    transition: none;
+  }
+}

@@ -1,0 +1,40 @@
+.sticky {
+  position: sticky;
+  top: calc(var(--pf-header-height, 88px) + 1rem);
+  border-radius: 999px;
+  padding: 0.75rem 1rem;
+  background: rgba(3, 7, 20, 0.95);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: 0 25px 45px rgba(0, 0, 0, 0.65);
+  display: flex;
+  gap: 0.5rem;
+  z-index: 40;
+  overflow-x: auto;
+  scroll-padding-top: calc(var(--pf-header-height, 88px) + 1rem);
+}
+
+.tab {
+  border-radius: 999px;
+  padding: 0.65rem 1.35rem;
+  border: 1px solid transparent;
+  background: rgba(255, 255, 255, 0.06);
+  color: #cdd6ff;
+  font-size: 0.75rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: border-color 0.2s ease, transform 0.2s ease;
+}
+
+.tab:hover,
+.tab:focus-visible {
+  border-color: rgba(100, 176, 255, 0.7);
+  outline: none;
+}
+
+.active {
+  background: linear-gradient(125deg, rgba(79, 177, 255, 0.3), rgba(41, 122, 255, 0.65));
+  color: #fff;
+  border-color: transparent;
+  box-shadow: 0 12px 24px rgba(39, 131, 255, 0.5);
+}

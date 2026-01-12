@@ -1,0 +1,364 @@
+.catering {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  padding-block: clamp(16px, 4vw, 32px);
+  color: var(--color-foreground, #f7f7f7);
+}
+
+.catering::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at 12% -15%, rgba(255, 255, 255, 0.18), transparent 45%),
+    radial-gradient(circle at 80% 0%, rgba(80, 168, 255, 0.14), transparent 38%),
+    linear-gradient(160deg, rgba(0, 0, 0, 0.92), rgba(2, 2, 8, 0.95));
+  opacity: 0.9;
+  z-index: 0;
+}
+
+.glowPulse {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  background: radial-gradient(circle at 20% 30%, rgba(229, 255, 251, 0.18), transparent 60%);
+  filter: blur(60px);
+}
+
+.glowAccent {
+  position: absolute;
+  top: 8%;
+  right: -6%;
+  width: 240px;
+  height: 240px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 77, 115, 0.45), transparent 60%);
+  filter: blur(80px);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.wrap {
+  position: relative;
+  z-index: 1;
+  width: min(100%, 1440px);
+  margin: 0 auto;
+  --pf-wrap-space: clamp(28px, 6vh, 72px);
+  padding-inline: clamp(18px, 4vw, 40px);
+  padding-top: var(--pf-wrap-space);
+  padding-bottom: calc(var(--pf-wrap-space) + env(safe-area-inset-bottom));
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: clamp(16px, 3vw, 40px);
+  align-items: stretch;
+}
+
+@media (min-width: 1024px) {
+  .wrap {
+    grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.85fr);
+  }
+}
+
+.media {
+  position: relative;
+  border-radius: clamp(18px, 2.2vw, 30px);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  overflow: hidden;
+  aspect-ratio: 4 / 3;
+  box-shadow: 0 28px 70px rgba(0, 0, 0, 0.75);
+  isolation: isolate;
+  background: rgba(0, 0, 0, 0.4);
+}
+
+.media::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(180deg, rgba(0, 0, 0, 0.08), rgba(0, 0, 0, 0.28) 50%, rgba(0, 0, 0, 0.48)),
+    radial-gradient(circle at 18% 10%, rgba(125, 195, 184, 0.18), transparent 72%);
+  z-index: 1;
+}
+
+.media::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at 85% 25%, rgba(255, 69, 97, 0.28), transparent 70%);
+  mix-blend-mode: screen;
+  opacity: 0.4;
+  z-index: 2;
+}
+
+.video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  filter: saturate(1.08) contrast(1.05);
+  z-index: 0;
+}
+
+.card {
+  position: relative;
+  width: 100%;
+  max-width: 560px;
+  padding: clamp(18px, 2.2vw, 34px);
+  border-radius: clamp(24px, 2.4vw, 32px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background:
+    radial-gradient(62% 56% at 18% 10%, rgba(125, 195, 184, 0.14), transparent 70%),
+    radial-gradient(58% 52% at 82% 0%, rgba(244, 0, 18, 0.1), transparent 68%),
+    linear-gradient(180deg, rgba(3, 6, 12, 0.9), rgba(3, 6, 12, 0.75));
+  box-shadow: 0 24px 52px rgba(0, 0, 0, 0.75);
+  backdrop-filter: blur(14px) saturate(120%);
+  -webkit-backdrop-filter: blur(14px) saturate(120%);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 24px;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+@media (min-width: 1024px) {
+  .card {
+    justify-self: flex-end;
+  }
+}
+
+@media (min-width: 1280px) {
+  .card {
+    transform: translateX(-24px);
+  }
+}
+
+.eyebrow {
+  margin: 0;
+  font-size: 10px;
+  letter-spacing: 0.45em;
+  text-transform: uppercase;
+  color: rgba(173, 255, 255, 0.8);
+}
+
+.headline {
+  margin: 0;
+  font-family: var(--font-ashwood-condensed, "AshwoodCondensed"), serif;
+  font-size: clamp(34px, 4.2vw, 74px);
+  line-height: 1.02;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.96);
+  text-shadow:
+    0 2px 0 rgba(0, 0, 0, 0.75),
+    0 0 10px rgba(244, 0, 18, 0.32);
+}
+
+.subtitle {
+  margin: 0;
+  font-family: var(--font-newslab, "Newslab"), Georgia, serif;
+  font-size: clamp(15px, 1.15vw, 18px);
+  line-height: 1.45;
+  color: rgba(255, 255, 255, 0.82);
+  text-shadow: 0 8px 18px rgba(0, 0, 0, 0.45);
+  max-width: 52ch;
+  letter-spacing: 0.02em;
+}
+
+.accent {
+  color: #e9fffb;
+  text-shadow: 0 0 12px rgba(125, 195, 184, 0.55);
+}
+
+.features {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: clamp(12px, 1.9vw, 18px);
+  font-family: var(--font-newslab, "Newslab"), Georgia, serif;
+  color: rgba(255, 255, 255, 0.78);
+  font-size: clamp(14px, 1.05vw, 15.5px);
+  line-height: 1.55;
+  text-shadow: 0 8px 14px rgba(0, 0, 0, 0.45);
+}
+
+.feature {
+  margin: 0;
+  display: flex;
+  gap: 16px;
+  align-items: flex-start;
+}
+
+.featureIcon {
+  width: 45px;
+  height: 45px;
+  flex: 0 0 45px;
+  margin-top: 2px;
+  border-radius: 999px;
+  border: 1px solid rgba(125, 195, 184, 0.65);
+  background:
+    radial-gradient(circle at 30% 20%, rgba(125, 195, 184, 0.45), transparent 60%),
+    radial-gradient(circle at 70% 70%, rgba(125, 195, 184, 0.18), transparent 55%),
+    rgba(3, 11, 22, 0.38);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-accent-teal, #7dc3b8);
+  box-shadow:
+    0 0 14px rgba(125, 195, 184, 0.28),
+    0 6px 14px rgba(0, 0, 0, 0.35),
+    inset 0 0 12px rgba(125, 195, 184, 0.16);
+}
+
+.featureIcon svg {
+  width: 26px;
+  height: 26px;
+}
+
+.featureLabel {
+  flex: 1;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  font-size: clamp(12px, 1vw, 14px);
+  text-transform: none;
+}
+
+.script {
+  margin: 0;
+  font-family: var(--font-buttergone, "Buttergone"), system-ui, -apple-system, "Segoe UI", Roboto, Arial;
+  font-size: clamp(18px, 1.7vw, 24px);
+  line-height: 1.28;
+  letter-spacing: 0.06em;
+  color: #f7fffd;
+  text-shadow:
+    0 0 2px rgba(255, 255, 255, 0.9),
+    0 0 8px rgba(125, 195, 184, 0.68),
+    0 0 18px rgba(116, 238, 255, 0.3);
+}
+
+.scriptLine {
+  display: block;
+}
+
+.cta {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  width: fit-content;
+  padding: 14px 24px;
+  border-radius: 999px;
+  border: 1px solid rgba(53, 240, 255, 0.72);
+  background: rgba(3, 11, 22, 0.24);
+  color: #9ef1ea;
+  font-family: var(--font-newslab, "Newslab"), "Nunito Sans", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  text-decoration: none;
+  text-align: center;
+  box-shadow:
+    0 10px 18px rgba(0, 0, 0, 0.45),
+    0 0 12px rgba(53, 240, 255, 0.22),
+    inset 0 0 10px rgba(33, 184, 255, 0.15);
+  text-shadow: 0 0 8px rgba(53, 240, 255, 0.22);
+  overflow: hidden;
+  transition: transform 0.18s ease, box-shadow 0.18s ease, letter-spacing 0.18s ease, border-color 0.18s ease;
+}
+
+.cta::before {
+  content: "";
+  position: absolute;
+  inset: 2px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  opacity: 0.9;
+  pointer-events: none;
+}
+
+.cta::after {
+  content: "";
+  position: absolute;
+  inset: -30%;
+  border-radius: 999px;
+  background: radial-gradient(circle at center, rgba(53, 240, 255, 0.72), transparent 70%);
+  opacity: 0;
+  filter: blur(18px);
+  transition: opacity 0.2s ease, filter 0.2s ease;
+  pointer-events: none;
+  z-index: -1;
+}
+
+.cta:hover {
+  transform: translateY(-1px);
+  letter-spacing: 0.11em;
+  border-color: rgba(126, 241, 234, 0.92);
+  box-shadow:
+    0 12px 26px rgba(0, 0, 0, 0.55),
+    0 0 22px rgba(53, 240, 255, 0.38),
+    inset 0 0 14px rgba(33, 184, 255, 0.22);
+}
+
+.cta:hover::after {
+  opacity: 0.78;
+  filter: blur(20px);
+}
+
+.cta:focus-visible {
+  outline: none;
+  box-shadow:
+    0 0 0 2px rgba(3, 11, 22, 1),
+    0 0 0 4px rgba(233, 255, 251, 0.9),
+    0 14px 30px rgba(0, 0, 0, 0.62);
+}
+
+.ctaArrow {
+  display: inline-block;
+  transition: transform 0.16s ease;
+}
+
+.cta:hover .ctaArrow {
+  transform: translateX(2px);
+}
+
+@media (max-width: 768px) {
+  .wrap {
+    padding-inline: clamp(18px, 4vw, 28px);
+  }
+  .cta {
+    width: 100%;
+  }
+}
+
+@media (max-width: 480px) {
+  .headline {
+    letter-spacing: 0.055em;
+  }
+  .featureIcon {
+    width: 40px;
+    height: 40px;
+    flex: 0 0 40px;
+  }
+  .features {
+    gap: 12px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cta,
+  .cta::after,
+  .ctaArrow {
+    transition: none !important;
+  }
+}

@@ -1,0 +1,13 @@
+.page {
+  width: 100%;
+}
+
+.layout {
+  display: grid;
+  gap: clamp(2rem, 4vw, 3rem);
+}
+
+.finderSection,
+.listSection {
+  width: 100%;
+}

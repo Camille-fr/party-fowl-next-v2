@@ -1,0 +1,171 @@
+.latestCard {
+  flex: 0 0 clamp(280px, 26vw, 360px);
+  min-height: clamp(360px, 34vw, 440px);
+  background: transparent;
+  border-radius: 18px;
+  border: 0;
+  box-shadow: none;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 14px;
+  position: relative;
+  isolation: isolate;
+  overflow: visible;
+  scroll-snap-align: start;
+  transition:
+    transform 0.2s ease,
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.latestCard:hover,
+.latestCard:focus-within {
+  transform: translateY(-1px);
+  border-color: rgba(255, 255, 255, 0.12);
+  box-shadow: none;
+}
+
+.latestCardLink {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 12px;
+  color: inherit;
+  text-decoration: none;
+}
+
+.latestCardLink:focus-visible {
+  outline: 2px solid rgba(255, 255, 255, 0.85);
+  outline-offset: 4px;
+  border-radius: 16px;
+}
+
+.latestCardMedia {
+  position: relative;
+  border-radius: 16px;
+  overflow: hidden;
+  aspect-ratio: 16 / 10;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow: none;
+  background: transparent;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+}
+
+.latestCardImage {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.latestCardMediaOverlay {
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, transparent 45%, rgba(0, 0, 0, 0.75) 100%);
+}
+
+.latestCardBody {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  flex: 1;
+}
+
+.latestCardTags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.latestCardTag {
+  font-size: 10px;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  padding: 4px 12px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  color: rgba(255, 255, 255, 0.95);
+  background: transparent;
+}
+
+.latestCardTagEvent {
+  border-color: rgba(255, 31, 43, 0.9);
+  color: var(--accent-red, #ff2a54);
+}
+
+.latestCardTagDeal {
+  border-color: rgba(125, 195, 184, 0.9);
+  color: var(--accent-teal, #7dc3b8);
+}
+
+.latestCardTagNew,
+.latestCardTagGive {
+  border-color: rgba(240, 208, 122, 0.9);
+  color: var(--accent-gold, #f0d07a);
+}
+
+.latestCardTitle {
+  margin: 0;
+  font-family: "AshwoodExtraBold", "AshwoodCondensed", serif;
+  font-weight: 800;
+  font-size: clamp(18px, 2vw, 24px);
+  line-height: 1.4;
+  color: #fefefe;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  text-shadow: 0 10px 24px rgba(0, 0, 0, 0.55);
+  max-width: 26ch;
+  overflow-wrap: anywhere;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.latestCardCopy {
+  margin: 0;
+  color: rgba(255, 255, 255, 0.75);
+  font-size: 14px;
+  line-height: 1.5;
+  flex: 1;
+  text-shadow: 0 5px 14px rgba(0, 0, 0, 0.45);
+  overflow-wrap: anywhere;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.latestCardMeta {
+  margin-top: auto;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+  padding-top: 12px;
+  font-size: 11px;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.6);
+}
+
+.latestCardRule {
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.35), transparent);
+}
+
+.latestCardMicro {
+  white-space: nowrap;
+  color: rgba(255, 255, 255, 0.8);
+}
+
+.latestCardDate {
+  white-space: nowrap;
+  color: rgba(255, 255, 255, 0.6);
+}

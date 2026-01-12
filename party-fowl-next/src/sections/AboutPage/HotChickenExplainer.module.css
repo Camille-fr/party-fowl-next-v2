@@ -1,0 +1,132 @@
+.section {
+  position: relative;
+  isolation: isolate;
+  padding: clamp(1.5rem, 2.8vw, 2.75rem);
+  border-radius: 20px;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  background: rgba(2, 6, 18, 0.7);
+  box-shadow:
+    0 24px 60px rgba(0, 0, 0, 0.65),
+    inset 0 0 28px rgba(125, 195, 184, 0.2);
+}
+
+.section::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle at 10% 0%, rgba(125, 195, 184, 0.3), transparent 55%),
+    radial-gradient(circle at 90% 0%, rgba(244, 0, 18, 0.25), transparent 60%);
+  pointer-events: none;
+  mix-blend-mode: screen;
+  opacity: 0.4;
+}
+
+.header {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.kicker {
+  margin: 0;
+  letter-spacing: 0.45em;
+  text-transform: uppercase;
+  font-size: 0.72rem;
+  color: rgba(255, 255, 255, 0.65);
+}
+
+.title {
+  margin: 0;
+  font-size: clamp(2.2rem, 4vw, 2.8rem);
+  font-family: var(--font-ashwood-condensed, "AshwoodCondensed"), sans-serif;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #fff;
+}
+
+.body {
+  margin: 0;
+  font-size: 1rem;
+  line-height: 1.6;
+  color: rgba(255, 255, 255, 0.78);
+}
+
+.scale {
+  position: relative;
+  z-index: 1;
+  margin-top: 1.25rem;
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+}
+
+.level {
+  padding: 1rem;
+  border-radius: 18px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: rgba(255, 255, 255, 0.03);
+  box-shadow:
+    0 18px 45px rgba(0, 0, 0, 0.55);
+  transition: transform 0.28s ease, border-color 0.28s ease;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.level:hover {
+  transform: translateY(-2px);
+  border-color: rgba(125, 195, 184, 0.9);
+}
+
+.level.active {
+  background: rgba(125, 195, 184, 0.08);
+  border-color: rgba(125, 195, 184, 0.65);
+}
+
+.bar {
+  position: relative;
+  height: 6px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.12);
+  overflow: hidden;
+}
+
+.bar::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: rgba(255, 255, 255, 0.1);
+  opacity: 0.6;
+}
+
+.barFill {
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, rgba(244, 0, 18, 0.9), rgba(125, 195, 184, 0.9));
+  transition: width 0.35s ease;
+}
+
+.levelLabel {
+  margin: 0;
+  font-size: 0.85rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+
+.levelNote {
+  margin: 0;
+  font-size: 0.85rem;
+  color: rgba(255, 255, 255, 0.72);
+  line-height: 1.4;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .level,
+  .barFill {
+    transition: none;
+  }
+}

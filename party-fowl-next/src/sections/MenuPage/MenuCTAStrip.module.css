@@ -1,0 +1,150 @@
+.strip {
+  position: relative;
+  margin-top: clamp(32px, 5vw, 56px);
+  padding: clamp(36px, 5vw, 58px);
+  border-radius: clamp(14px, 1.4vw, 20px);
+  background:
+    linear-gradient(150deg, rgba(4, 9, 32, 0.96), rgba(1, 4, 18, 0.92)),
+    url("/assets/home/slide-06/background.png");
+  background-size: cover, cover;
+  background-position: center, center;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  box-shadow:
+    0 42px 90px rgba(0, 0, 0, 0.8),
+    inset 0 0 90px rgba(255, 255, 255, 0.05);
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.strip::before,
+.strip::after {
+  content: "";
+  position: absolute;
+  left: 5%;
+  right: 5%;
+  height: 2px;
+  background: linear-gradient(
+    90deg,
+    rgba(255, 45, 86, 0.35),
+    rgba(255, 45, 86, 0.95),
+    rgba(255, 45, 86, 0.35)
+  );
+  box-shadow:
+    0 0 10px rgba(255, 45, 86, 0.8),
+    0 0 24px rgba(255, 45, 86, 0.4);
+  border-radius: 999px;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.strip::before {
+  top: 0.25rem;
+}
+
+.strip::after {
+  bottom: 0.25rem;
+}
+
+.body {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  max-width: 960px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.headline {
+  margin: 0;
+  font-family: var(--font-title, "AshwoodCondensed");
+  font-size: clamp(2.25rem, 3.5vw, 3.5rem);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: transparent;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.95), rgba(255, 210, 220, 0.9));
+  -webkit-background-clip: text;
+  background-clip: text;
+  text-shadow:
+    0 6px 18px rgba(0, 0, 0, 0.7),
+    0 0 32px rgba(244, 0, 18, 0.35);
+}
+
+.subtitle {
+  margin: 0;
+  max-width: 640px;
+  font-size: 1rem;
+  color: rgba(255, 255, 255, 0.78);
+  line-height: 1.6;
+  letter-spacing: 0.05em;
+}
+
+.buttonRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: clamp(0.8rem, 2vw, 1.2rem);
+  align-items: center;
+  justify-content: center;
+  width: min(720px, 100%);
+}
+
+.button {
+  --glow: rgba(255, 255, 255, 0.18);
+  --border: rgba(255, 255, 255, 0.25);
+  min-width: 170px;
+  padding: 0.85rem 1.9rem;
+  border-radius: 40px;
+  text-transform: uppercase;
+  letter-spacing: 0.25em;
+  font-size: 0.82rem;
+  border: 1px solid var(--border);
+  background: rgba(1, 7, 22, 0.55);
+  color: #fff;
+  box-shadow:
+    0 12px 26px rgba(0, 0, 0, 0.6),
+    inset 0 0 10px rgba(255, 255, 255, 0.06),
+    0 0 18px var(--glow);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+}
+
+.buttonPrimary {
+  --glow: rgba(244, 0, 18, 0.75);
+  --border: rgba(244, 0, 18, 0.9);
+}
+
+.buttonSecondary {
+  --glow: rgba(125, 195, 184, 0.6);
+  --border: rgba(125, 195, 184, 0.85);
+}
+
+.button:hover,
+.button:focus-visible {
+  transform: translateY(-1px) scale(1.01);
+  box-shadow:
+    0 16px 28px rgba(0, 0, 0, 0.7),
+    0 0 30px var(--glow),
+    0 0 24px var(--glow);
+}
+
+.button:focus-visible {
+  outline: none;
+  box-shadow:
+    0 0 0 2px rgba(3, 11, 22, 1),
+    0 0 0 4px var(--glow),
+    0 14px 20px rgba(0, 0, 0, 0.7);
+}
+
+@media (max-width: 768px) {
+  .strip {
+    padding: clamp(30px, 7vw, 42px);
+  }
+
+  .buttonRow {
+    justify-content: flex-start;
+  }
+}
