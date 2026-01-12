@@ -1,0 +1,5 @@
+# security.txt
+Contact: mailto:security@partyfowl-homepage.netlify.app
+Canonical: https://partyfowl-homepage.netlify.app/.well-known/security.txt
+Preferred-Languages: en, fr
+Expires: 2027-01-06

@@ -1,0 +1,5 @@
+# robots.txt (auto‑generated)
+User-agent: *
+Allow: /
+
+Sitemap: https://partyfowl-homepage.netlify.app/sitemap.xml

@@ -1,0 +1,45 @@
+.strip {
+  border-radius: clamp(18px, 2vw, 28px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  padding: clamp(1.25rem, 3vw, 1.8rem);
+  background: linear-gradient(135deg, rgba(244, 0, 18, 0.15), rgba(6, 10, 20, 0.9));
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.25rem;
+  align-items: center;
+  justify-content: space-between;
+  position: relative;
+  overflow: hidden;
+}
+
+.strip::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle at 10% 20%, rgba(125, 195, 184, 0.4), transparent 45%),
+    radial-gradient(circle at 80% 0%, rgba(244, 0, 18, 0.45), transparent 47%);
+  opacity: 0.4;
+  pointer-events: none;
+}
+
+.headline {
+  margin: 0;
+  font-family: var(--font-title, "AshwoodCondensed"), "AshwoodExtraBold", sans-serif;
+  font-size: clamp(1.6rem, 3.2vw, 2.4rem);
+  color: #fff;
+  letter-spacing: 0.04em;
+  line-height: 1.2;
+}
+
+.body {
+  margin: 0.35rem 0 0;
+  color: rgba(255, 255, 255, 0.8);
+  font-size: 1rem;
+  max-width: 32rem;
+}
+
+.button {
+  position: relative;
+  z-index: 1;
+}

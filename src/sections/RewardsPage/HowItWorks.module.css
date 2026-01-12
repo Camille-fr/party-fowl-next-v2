@@ -1,0 +1,78 @@
+.howItWorks {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.header {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.kicker {
+  margin: 0;
+  text-transform: uppercase;
+  letter-spacing: 0.4em;
+  font-size: 0.75rem;
+  color: rgba(125, 195, 184, 0.9);
+}
+
+.lead {
+  margin: 0;
+  font-size: 1rem;
+  color: rgba(255, 255, 255, 0.75);
+  max-width: 36rem;
+}
+
+.steps {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: clamp(0.75rem, 2vw, 1.25rem);
+}
+
+.step {
+  background: rgba(6, 10, 22, 0.85);
+  border-radius: 22px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  padding: clamp(1.1rem, 2vw, 1.4rem);
+  display: flex;
+  gap: 1rem;
+  min-height: 200px;
+}
+
+.icon {
+  width: 56px;
+  height: 56px;
+  border-radius: 16px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.5rem;
+  color: #fff;
+  background: linear-gradient(135deg, rgba(125, 195, 184, 0.4), rgba(244, 0, 18, 0.45));
+  box-shadow: 0 0 18px rgba(244, 0, 18, 0.25);
+  flex-shrink: 0;
+}
+
+.stepLabel {
+  margin: 0;
+  font-size: 0.65rem;
+  letter-spacing: 0.4em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.6);
+}
+
+.stepTitle {
+  margin: 0.1rem 0 0.35rem;
+  font-size: 1.15rem;
+  color: #fff;
+  letter-spacing: 0.03em;
+}
+
+.stepBody {
+  margin: 0;
+  font-size: 0.95rem;
+  color: rgba(255, 255, 255, 0.75);
+  line-height: 1.6;
+}

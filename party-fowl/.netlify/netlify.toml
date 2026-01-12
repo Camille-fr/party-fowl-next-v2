@@ -1,0 +1,450 @@
+plugins = []
+
+[functions]
+
+[functions."*"]
+
+[build]
+publish = "/Users/demmerez/Documents/ClonToLive/Siteweb/clone-site"
+publishOrigin = "default"
+
+[build.environment]
+
+[build.processing]
+
+[build.processing.css]
+
+[build.processing.html]
+
+[build.processing.images]
+
+[build.processing.js]
+
+[build.services]
+
+[[headers]]
+for = "/*"
+
+[headers.values]
+X-Frame-Options = "DENY"
+X-Content-Type-Options = "nosniff"
+Referrer-Policy = "strict-origin-when-cross-origin"
+Strict-Transport-Security = "max-age=31536000; includeSubDomains; preload"
+Permissions-Policy = "geolocation=(), microphone=(), camera=(), fullscreen=(), payment=()"
+Content-Security-Policy-Report-Only = "default-src 'self'; img-src 'self' data: blob: https:; script-src 'self' https: 'unsafe-inline'; script-src-elem 'self' https: 'unsafe-inline'; style-src 'self' https: 'unsafe-inline'; style-src-elem 'self' https: 'unsafe-inline'; font-src 'self' data: https:; connect-src 'self' https: https://cdn.permutive.app https://pagead2.googlesyndication.com https://securepubads.g.doubleclick.net https://static.cloudflareinsights.com https://tpc.googlesyndication.com https://www.google-analytics.com https://www.googletagmanager.com; frame-src 'self' https:; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'"
+Cache-Control = "no-cache, must-revalidate"
+X-Robots-Tag = "all"
+
+[[headers]]
+for = "/sitemap.xml"
+
+[headers.values]
+Cache-Control = "public, max-age=0"
+
+[[redirects]]
+from = "http://partyfowl-homepage.netlify.app/*"
+to = "https://partyfowl-homepage.netlify.app/:splat"
+status = 301.0
+force = true
+
+[redirects.query]
+
+[redirects.conditions]
+
+[redirects.headers]
+
+[[redirects]]
+from = "/index.html"
+to = "/"
+status = 301.0
+force = true
+
+[redirects.query]
+
+[redirects.conditions]
+
+[redirects.headers]
+
+[[redirects]]
+from = "/src/pages/about.html"
+to = "/src/pages/about"
+status = 301.0
+force = true
+
+[redirects.query]
+
+[redirects.conditions]
+
+[redirects.headers]
+
+[[redirects]]
+from = "/src/pages/carrers.html"
+to = "/src/pages/carrers"
+status = 301.0
+force = true
+
+[redirects.query]
+
+[redirects.conditions]
+
+[redirects.headers]
+
+[[redirects]]
+from = "/src/pages/catering.html"
+to = "/src/pages/catering"
+status = 301.0
+force = true
+
+[redirects.query]
+
+[redirects.conditions]
+
+[redirects.headers]
+
+[[redirects]]
+from = "/src/pages/events-deals.html"
+to = "/src/pages/events-deals"
+status = 301.0
+force = true
+
+[redirects.query]
+
+[redirects.conditions]
+
+[redirects.headers]
+
+[[redirects]]
+from = "/src/pages/home.html"
+to = "/src/pages/home"
+status = 301.0
+force = true
+
+[redirects.query]
+
+[redirects.conditions]
+
+[redirects.headers]
+
+[[redirects]]
+from = "/src/pages/location-template.html"
+to = "/src/pages/location-template"
+status = 301.0
+force = true
+
+[redirects.query]
+
+[redirects.conditions]
+
+[redirects.headers]
+
+[[redirects]]
+from = "/src/pages/locations.html"
+to = "/src/pages/locations"
+status = 301.0
+force = true
+
+[redirects.query]
+
+[redirects.conditions]
+
+[redirects.headers]
+
+[[redirects]]
+from = "/src/pages/menu.html"
+to = "/src/pages/menu"
+status = 301.0
+force = true
+
+[redirects.query]
+
+[redirects.conditions]
+
+[redirects.headers]
+
+[[redirects]]
+from = "/src/pages/ordersnow.html"
+to = "/src/pages/ordersnow"
+status = 301.0
+force = true
+
+[redirects.query]
+
+[redirects.conditions]
+
+[redirects.headers]
+
+[[redirects]]
+from = "/src/pages/rewards.html"
+to = "/src/pages/rewards"
+status = 301.0
+force = true
+
+[redirects.query]
+
+[redirects.conditions]
+
+[redirects.headers]
+
+[[redirects]]
+from = "/src/partials/home/home-01-above-fold-desktop.html"
+to = "/src/partials/home/home-01-above-fold-desktop"
+status = 301.0
+force = true
+
+[redirects.query]
+
+[redirects.conditions]
+
+[redirects.headers]
+
+[[redirects]]
+from = "/src/partials/home/home-01-above-fold-mobile.html"
+to = "/src/partials/home/home-01-above-fold-mobile"
+status = 301.0
+force = true
+
+[redirects.query]
+
+[redirects.conditions]
+
+[redirects.headers]
+
+[[redirects]]
+from = "/src/partials/home/home-02-social-media-reels-desktop.html"
+to = "/src/partials/home/home-02-social-media-reels-desktop"
+status = 301.0
+force = true
+
+[redirects.query]
+
+[redirects.conditions]
+
+[redirects.headers]
+
+[[redirects]]
+from = "/src/partials/home/home-02-social-media-reels-mobile.html"
+to = "/src/partials/home/home-02-social-media-reels-mobile"
+status = 301.0
+force = true
+
+[redirects.query]
+
+[redirects.conditions]
+
+[redirects.headers]
+
+[[redirects]]
+from = "/src/partials/home/home-03-menu-carousel-desktop.html"
+to = "/src/partials/home/home-03-menu-carousel-desktop"
+status = 301.0
+force = true
+
+[redirects.query]
+
+[redirects.conditions]
+
+[redirects.headers]
+
+[[redirects]]
+from = "/src/partials/home/home-03-menu-carousel-mobile.html"
+to = "/src/partials/home/home-03-menu-carousel-mobile"
+status = 301.0
+force = true
+
+[redirects.query]
+
+[redirects.conditions]
+
+[redirects.headers]
+
+[[redirects]]
+from = "/src/partials/home/home-04-catering-desktop.html"
+to = "/src/partials/home/home-04-catering-desktop"
+status = 301.0
+force = true
+
+[redirects.query]
+
+[redirects.conditions]
+
+[redirects.headers]
+
+[[redirects]]
+from = "/src/partials/home/home-04-catering-mobile.html"
+to = "/src/partials/home/home-04-catering-mobile"
+status = 301.0
+force = true
+
+[redirects.query]
+
+[redirects.conditions]
+
+[redirects.headers]
+
+[[redirects]]
+from = "/src/partials/home/home-05-the-latest-desktop.html"
+to = "/src/partials/home/home-05-the-latest-desktop"
+status = 301.0
+force = true
+
+[redirects.query]
+
+[redirects.conditions]
+
+[redirects.headers]
+
+[[redirects]]
+from = "/src/partials/home/home-05-the-latest-mobile.html"
+to = "/src/partials/home/home-05-the-latest-mobile"
+status = 301.0
+force = true
+
+[redirects.query]
+
+[redirects.conditions]
+
+[redirects.headers]
+
+[[redirects]]
+from = "/src/partials/home/home-06-cta-section-desktop.html"
+to = "/src/partials/home/home-06-cta-section-desktop"
+status = 301.0
+force = true
+
+[redirects.query]
+
+[redirects.conditions]
+
+[redirects.headers]
+
+[[redirects]]
+from = "/src/partials/home/home-06-cta-section-mobile.html"
+to = "/src/partials/home/home-06-cta-section-mobile"
+status = 301.0
+force = true
+
+[redirects.query]
+
+[redirects.conditions]
+
+[redirects.headers]
+
+[[redirects]]
+from = "/src/partials/home/home-07-rewards-desktop.html"
+to = "/src/partials/home/home-07-rewards-desktop"
+status = 301.0
+force = true
+
+[redirects.query]
+
+[redirects.conditions]
+
+[redirects.headers]
+
+[[redirects]]
+from = "/src/partials/home/home-07-rewards-mobile.html"
+to = "/src/partials/home/home-07-rewards-mobile"
+status = 301.0
+force = true
+
+[redirects.query]
+
+[redirects.conditions]
+
+[redirects.headers]
+
+[[redirects]]
+from = "/src/partials/home/home-08-contact-desktop.html"
+to = "/src/partials/home/home-08-contact-desktop"
+status = 301.0
+force = true
+
+[redirects.query]
+
+[redirects.conditions]
+
+[redirects.headers]
+
+[[redirects]]
+from = "/src/partials/home/home-08-contact-mobile.html"
+to = "/src/partials/home/home-08-contact-mobile"
+status = 301.0
+force = true
+
+[redirects.query]
+
+[redirects.conditions]
+
+[redirects.headers]
+
+[[redirects]]
+from = "/src/partials/layout/footerdesktop.html"
+to = "/src/partials/layout/footerdesktop"
+status = 301.0
+force = true
+
+[redirects.query]
+
+[redirects.conditions]
+
+[redirects.headers]
+
+[[redirects]]
+from = "/src/partials/layout/footermobile.html"
+to = "/src/partials/layout/footermobile"
+status = 301.0
+force = true
+
+[redirects.query]
+
+[redirects.conditions]
+
+[redirects.headers]
+
+[[redirects]]
+from = "/src/partials/layout/headerdesktop.html"
+to = "/src/partials/layout/headerdesktop"
+status = 301.0
+force = true
+
+[redirects.query]
+
+[redirects.conditions]
+
+[redirects.headers]
+
+[[redirects]]
+from = "/src/partials/layout/headermobile.html"
+to = "/src/partials/layout/headermobile"
+status = 301.0
+force = true
+
+[redirects.query]
+
+[redirects.conditions]
+
+[redirects.headers]
+
+[[redirects]]
+from = "/"
+to = "/index.html"
+status = 200.0
+force = false
+
+[redirects.query]
+
+[redirects.conditions]
+
+[redirects.headers]
+
+[[redirects]]
+from = "/*"
+to = "/index.html"
+status = 200.0
+force = false
+
+[redirects.query]
+
+[redirects.conditions]
+
+[redirects.headers]
